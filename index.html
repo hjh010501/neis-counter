@@ -54,6 +54,16 @@
             </table>
             <p class="table-note">※ 2026년 고교학점제 전면 도입에 따라 진로활동(2100→1500Bytes)과 개인별세특(행특)(1500→900Bytes)의 입력 가능 바이트가 변경되었습니다.</p>
             <div id="result" class="result">공백 제외 0자, 공백 포함 0자, 0바이트</div>
+            <aside class="resume-promo" aria-label="리프레시 광고">
+                <div class="promo-copy">
+                    <span class="promo-brand"><span class="promo-label">광고</span> 리프레시 · refresh.cv</span>
+                    <strong>동아리 활동과 프로젝트를 첫 이력서에 담아 보세요.</strong>
+                </div>
+                <a href="https://refresh.cv/resume-templates/?lang=ko&amp;utm_source=neis_counter&amp;utm_medium=banner&amp;utm_campaign=first_resume&amp;utm_content=after_counter"
+                   target="_blank" rel="sponsored noopener noreferrer" aria-label="이력서 템플릿 보기 (새 탭)">
+                    이력서 템플릿 보기 <span aria-hidden="true">↗</span>
+                </a>
+            </aside>
             <span class="info">영어, 숫자, 특수문자, 띄어쓰기 1바이트/ 엔터키 2바이트 / 한글 3바이트<br>변경사항이 있다면 개발자 이메일로 연락주시면 감사하겠습니다.<br class="small-screen">기여해 주신 분들: <a href="https://github.com/Dongyeongkim" target="_blank">김동영</a>, <a href="https://github.com/rycont" target="_blank">정한(Rycont)</a>, <a href="https://github.com/cokia" target="_blank">한우영</a>, <a href="https://github.com/hajin-chung" target="_blank">정하진</a>, <a href="https://github.com/bshyuunn" target="_blank">배송현</a>, <a href="https://github.com/mcgun1234" target="_blank">최수현</a>, <a href="https://github.com/b0u0b-0w0" target="_blank">김서진</a>, <a href="https://github.com/jjoonleo" target="_blank">박이준</a>, <a href="https://github.com/chanheecho426" target="_blank">조찬희</a><br><br><a href="https://hjh010501.github.io/neis-counter/"></a><br><br></span>
         </div>
         <div class="footbar">
@@ -141,6 +151,43 @@ for (const ch of content) {
         }    
 
         window.onload = init;
+        </script>
+        <script>
+        // Only report the fixed campaign and placement. Never read the counter or its storage.
+        (() => {
+            const promo = document.querySelector('.resume-promo');
+            const track = (event) => {
+                if (typeof window.gtag !== 'function') return;
+                window.gtag('event', event, {
+                    promotion_id: 'first_resume',
+                    promotion_name: 'refresh.cv',
+                    creative_slot: 'after_counter',
+                    items: [{ item_id: 'resume_templates', item_name: '이력서 템플릿' }]
+                });
+            };
+            promo.querySelector('a').addEventListener('click', () => track('select_promotion'));
+
+            // Count at most one view per load, after one uninterrupted second in a visible tab.
+            if (!('IntersectionObserver' in window)) return;
+            let timeout;
+            const observer = new IntersectionObserver((entries) => {
+                clearTimeout(timeout);
+                if (document.hidden || entries[entries.length - 1].intersectionRatio < 0.5) return;
+                timeout = setTimeout(() => {
+                    if (document.hidden) return;
+                    observer.disconnect();
+                    document.removeEventListener('visibilitychange', observeVisibleTab);
+                    track('view_promotion');
+                }, 1000);
+            }, { threshold: [0.5] });
+            function observeVisibleTab() {
+                clearTimeout(timeout);
+                observer.disconnect();
+                if (!document.hidden) observer.observe(promo);
+            }
+            document.addEventListener('visibilitychange', observeVisibleTab);
+            observeVisibleTab();
+        })();
         </script>
     </body>
 </html>
