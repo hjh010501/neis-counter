@@ -233,3 +233,63 @@ td {
     font-size: 1rem;
   }
 }
+.resume-promo {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin: 2rem 0;
+  padding: 1.6rem 2rem;
+  background: #f6f7f8;
+  color: #1d1a1a;
+  border-radius: 0.8rem;
+  letter-spacing: -0.04em;
+  word-break: keep-all;
+}
+
+.promo-copy {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 1.6rem;
+  line-height: 1.5;
+}
+
+.promo-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #54575c;
+  font-size: 1.3rem;
+}
+
+.promo-label {
+  border: 1px solid #b7babf;
+  padding: 0 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 1.1rem;
+}
+
+.resume-promo a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 4.4rem;
+  padding: 0 1.6rem;
+  background: #222;
+  color: #fff;
+  border-radius: 0.6rem;
+  font-size: 1.4rem;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.resume-promo a:hover { background: #414348; }
+.resume-promo a:focus-visible { outline: 3px solid #2455ba; outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .resume-promo { align-items: stretch; flex-direction: column; gap: 1.2rem; padding: 1.6rem; }
+  .promo-copy { font-size: 1.5rem; }
+}
